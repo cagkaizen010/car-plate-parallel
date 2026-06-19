@@ -1,6 +1,16 @@
+certifi==2026.6.17
+charset-normalizer==3.4.7
+idna==3.18
 imutils==0.5.4
-numpy==2.4.6
+kagglehub==1.0.2
+kagglesdk==0.1.28
+numpy==2.2.6
 opencv-python==4.13.0.92
 packaging==26.2
 pillow==12.2.0
+protobuf==7.35.1
 pytesseract==0.3.13
+PyYAML==6.0.3
+requests==2.34.2
+tqdm==4.68.3
+urllib3==2.7.0

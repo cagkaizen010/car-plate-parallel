@@ -8,7 +8,7 @@ import numpy as np
 import pytesseract
 import imutils
 import kagglehub
-pytesseract.pytesseract.tesseract_cmd = r'.\Tesseract-OCR\tesseract.exe'
+# pytesseract.pytesseract.tesseract_cmd = r'.\Tesseract-OCR\tesseract.exe'
 
 def process_image(image_path):
     filename = os.path.basename(image_path)

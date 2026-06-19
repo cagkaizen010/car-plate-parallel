@@ -7,6 +7,7 @@ import cv2
 import numpy as np
 import pytesseract
 import imutils
+import kagglehub
 pytesseract.pytesseract.tesseract_cmd = r'.\Tesseract-OCR\tesseract.exe'
 
 def process_image(image_path):
@@ -37,6 +38,7 @@ def process_image(image_path):
                 location = approx
                 break
 
+        # If location is found, process
         if location is not None:
             mask = np.zeros(gray.shape, np.uint8)
             cv2.drawContours(mask, [location], 0, 255, -1)
@@ -50,7 +52,7 @@ def process_image(image_path):
 
             plate_text = pytesseract.image_to_string(cropped_image, config=custom_config)
             plate_text = "".join(e for e in plate_text if e.isalnum())
-            print(plate_text)
+            # print(plate_text)
 
     except Exception as e:
         plate_text = f"ERROR: {str(e)}"   
@@ -59,11 +61,17 @@ def process_image(image_path):
 def main():
 
     parser = argparse.ArgumentParser(description="Parallel Car Plate Recognition")
-    parser.add_argument("--folder", type=str, required=True, help="Folder locadtion of images")
+    # parser.add_argument("--folder", type=str, required=True, help="Folder locadtion of images")
     parser.add_argument("--workers", type=int, required=True, help="Number of threads/processes to use")
     args = parser.parse_args()
 
-    folder_path = args.folder
+    # Download latest dataset version
+    folder_path = f"{kagglehub.dataset_download("andrewmvd/car-plate-detection")}\\images"
+    if folder_path:
+        print(folder_path)
+    else:
+        print("ERROR: Unable to open image folder")
+    # folder_path = args.folder
     max_workers = args.workers
 
     # Validate folder
@@ -104,6 +112,8 @@ def main():
 
     end_time = time.time()
     total_time = round(end_time - start_time, 2)
+    
+    print(f"\nProcessing complete in {total_time} seconds.")
 
     # Output to CSV
     csv_filename = "plate_results.csv"
@@ -121,7 +131,6 @@ def main():
         stats_file.write(f"Total processing time: {total_time}\n")
         stats_file.write(f"Processes used: {max_workers}\n")
 
-    print(f"\nProcessing complete in {total_time} seconds.")
     print(f"Results saved to '{csv_filename}")
     print(f"Statistics saved to '{stats_filename}")
     

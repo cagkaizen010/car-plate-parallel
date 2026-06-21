@@ -3,9 +3,9 @@ import time
 import argparse
 import csv
 import concurrent.futures
-import cv2
 import numpy as np
 import pytesseract
+import cv2  # If meron error, run sudo apt install libgl1
 import imutils
 import kagglehub
 # pytesseract.pytesseract.tesseract_cmd = r'.\Tesseract-OCR\tesseract.exe'
@@ -22,14 +22,18 @@ def process_image(image_path):
         
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
-        # Noise reduction and edge detection
+        # reduce noise
         bfilter = cv2.bilateralFilter(gray, 11, 17, 17)
+
+        # detect edges
         edged = cv2.Canny(bfilter, 30, 200)
 
+        # contour detection
         keypoints = cv2.findContours(edged.copy(), cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
         contours = imutils.grab_contours(keypoints)
-        contours = sorted(contours, key=cv2.contourArea, reverse =  True)[:10]
+        contours = sorted(contours, key=cv2.contourArea, reverse =  True)[:10]  # top 10 largest shapes
 
+        # Loop through top 10 largest shapes and look for a rectangle
         location = None
         for contour in contours:
             perimeter = cv2.arcLength(contour, True)
@@ -50,6 +54,11 @@ def process_image(image_path):
 
             custom_config = r'--oem 3 --psm 7 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 
+            # cv2.imshow('Detected image',  cropped_image)
+            # cv2.waitKey(0)
+            # cv2.destroyAllWindows()
+
+            # Convert image to string
             plate_text = pytesseract.image_to_string(cropped_image, config=custom_config)
             plate_text = "".join(e for e in plate_text if e.isalnum())
             # print(plate_text)
@@ -61,17 +70,23 @@ def process_image(image_path):
 def main():
 
     parser = argparse.ArgumentParser(description="Parallel Car Plate Recognition")
-    # parser.add_argument("--folder", type=str, required=True, help="Folder locadtion of images")
+    parser.add_argument("--kagglelink", type=str, required=True, help="Folder locadtion of images")
     parser.add_argument("--workers", type=int, required=True, help="Number of threads/processes to use")
     args = parser.parse_args()
 
     # Download latest dataset version
-    folder_path = f"{kagglehub.dataset_download("andrewmvd/car-plate-detection")}\\images"
+
+    kaggle_link = args.kagglelink
+    kaggle_link = kaggle_link.split("/datasets/")[1]
+    # print(kaggle_link)
+
+    # folder_path = f"{kagglehub.dataset_download('andrewmvd/car-plate-detection')}/images"
+    folder_path = f"{kagglehub.dataset_download(kaggle_link)}/images"
+
     if folder_path:
         print(folder_path)
     else:
         print("ERROR: Unable to open image folder")
-    # folder_path = args.folder
     max_workers = args.workers
 
     # Validate folder
@@ -122,7 +137,7 @@ def main():
         writer.writerow(["Filename", "Detected Plate Number"])
         writer.writerows(results)
 
-    # Output stats file
+    # Output run time stats 
     stats_filename = "processing_statistics.txt"
     with open(stats_filename, mode='w', encoding='utf-8') as stats_file:
         stats_file.write("--- Parallel Processing Statistics ---\n")

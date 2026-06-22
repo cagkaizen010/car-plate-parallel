@@ -81,6 +81,8 @@ def main():
     # print(kaggle_link)
 
     # folder_path = f"{kagglehub.dataset_download('andrewmvd/car-plate-detection')}/images"
+
+    # https://www.kaggle.com/datasets/andrewmvd/car-plate-detection
     folder_path = f"{kagglehub.dataset_download(kaggle_link)}/images"
 
     if folder_path:

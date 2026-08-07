@@ -1,3 +1,6 @@
 venv/
 processing_statistics.txt
 plate_results.csv
+images/
+
+__pycache__/

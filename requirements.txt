@@ -9,7 +9,6 @@ opencv-python==4.13.0.92
 packaging==26.2
 pillow==12.2.0
 protobuf==7.35.1
-pytesseract==0.3.13
 PyYAML==6.0.3
 requests==2.34.2
 tqdm==4.68.3

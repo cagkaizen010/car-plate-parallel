@@ -1,6 +1,22 @@
 # Car Plate Recognition using Parallel Programming
 Parallelism project for CSC611M
 
+## Installation
+#### Make install.sh runnable
+```
+chmod +x install.sh
+```
+#### Run install.sh
+```
+./install.sh
+```
+
+## Execution
+#### Run this command, which specifies the dataset folder, and the # of worker threads
+```
+python3 alpr_parallel.py --folder ./images --workers 2
+```
+
 ## Architecture
 
 ### Parallelism
@@ -36,11 +52,6 @@ Frances Danielle Solis
 
 # Car Plate Recognition using Parallel Programming
 
-## Architecture
-
-### Parallelism
-The code utilizes Python's built-in library, ```concurrent.futures```, 
-
 
 # # Concepts
 
@@ -50,3 +61,33 @@ The code utilizes Python's built-in library, ```concurrent.futures```,
 ## Authors
 Kaizen Edwin Rodriguez</br>
 Frances Danielle Solis
+
+
+## Notes for Report
+### Architecture
+- Parallel Processing System Technique: <b>Multiprocessing</b>
+#### Parallelism
+The code utilizes Python's built-in library, ```concurrent.futures```, see the PDFs I sent you
+
+### Performance Metrics
+- Expected trend for processing-time vs. # of workers
+    - REALLY BAD accuracy
+        - However sir said we don't care about accuracy in this case.
+
+#### One worker
+```
+--- Parallel Processing Statistics ---
+Number of images processed: 433
+Total number of plates identified: 306
+Total processing time: 6.79
+Processes used: 1
+```
+
+#### Two workers
+```
+--- Parallel Processing Statistics ---
+Number of images processed: 433
+Total number of plates identified: 306
+Total processing time: 3.8
+Processes used: 2
+```
